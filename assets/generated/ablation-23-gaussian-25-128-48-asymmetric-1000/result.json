@@ -1,0 +1,97 @@
+{
+  "id": "ablation-23-gaussian-25-128-48-asymmetric-1000",
+  "group": "ablation",
+  "scene": "23",
+  "name": "Parrots",
+  "size": 128,
+  "noise": "gaussian",
+  "level": 25,
+  "seed": 42,
+  "steps": 1000,
+  "width": 48,
+  "variant": "asymmetric",
+  "params": 22275,
+  "seconds": 6.499402412213385,
+  "device": "Tesla V100S-PCIE-32GB",
+  "scores": {
+    "Noisy": {
+      "psnr": 20.307589642207716,
+      "ssim": 0.18070697784423828
+    },
+    "ZS-N2N": {
+      "psnr": 31.626046529791743,
+      "ssim": 0.7662175297737122
+    },
+    "Gaussian blur": {
+      "psnr": 29.573469769706186,
+      "ssim": 0.6251270771026611
+    },
+    "Median": {
+      "psnr": 27.609872260392866,
+      "ssim": 0.49842655658721924
+    },
+    "Non-local means": {
+      "psnr": 34.34054191242851,
+      "ssim": 0.878836452960968
+    }
+  },
+  "images": {
+    "clean": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/clean.png",
+    "noisy": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/noisy.png",
+    "denoised": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/denoised.png",
+    "error": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/error.png",
+    "gaussian-blur": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/gaussian-blur.png",
+    "median": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/median.png",
+    "non-local-means": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/non-local-means.png"
+  },
+  "history": [
+    {
+      "step": 0,
+      "psnr": 20.307589642207716,
+      "ssim": 0.18070697784423828,
+      "loss": null,
+      "seconds": 0.010581628419458866,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/step-0.png"
+    },
+    {
+      "step": 25,
+      "psnr": 21.54679170616876,
+      "ssim": 0.218200221657753,
+      "loss": 0.008408820256590843,
+      "seconds": 0.23469379637390375,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/step-25.png"
+    },
+    {
+      "step": 100,
+      "psnr": 29.36649962862361,
+      "ssim": 0.6223779320716858,
+      "loss": 0.005587317980825901,
+      "seconds": 0.7795429956167936,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/step-100.png"
+    },
+    {
+      "step": 250,
+      "psnr": 31.242677666981884,
+      "ssim": 0.7499664425849915,
+      "loss": 0.005229459144175053,
+      "seconds": 1.7723620599135756,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/step-250.png"
+    },
+    {
+      "step": 500,
+      "psnr": 31.48303619530793,
+      "ssim": 0.7700169682502747,
+      "loss": 0.005078358110040426,
+      "seconds": 3.3691310975700617,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/step-500.png"
+    },
+    {
+      "step": 1000,
+      "psnr": 31.626046529791743,
+      "ssim": 0.7662175297737122,
+      "loss": 0.004901483654975891,
+      "seconds": 6.448405209928751,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-asymmetric-1000/step-1000.png"
+    }
+  ]
+}

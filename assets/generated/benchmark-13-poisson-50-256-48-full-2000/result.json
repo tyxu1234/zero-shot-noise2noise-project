@@ -1,0 +1,113 @@
+{
+  "id": "benchmark-13-poisson-50-256-48-full-2000",
+  "group": "benchmark",
+  "scene": "13",
+  "name": "Woodland",
+  "size": 256,
+  "noise": "poisson",
+  "level": 50,
+  "seed": 42,
+  "steps": 2000,
+  "width": 48,
+  "variant": "full",
+  "params": 22275,
+  "seconds": 14.62863109447062,
+  "device": "Tesla V100S-PCIE-32GB",
+  "scores": {
+    "Noisy": {
+      "psnr": 21.400606039774082,
+      "ssim": 0.6448931694030762
+    },
+    "ZS-N2N": {
+      "psnr": 26.682734553043055,
+      "ssim": 0.823333740234375
+    },
+    "Gaussian blur": {
+      "psnr": 23.44503645962014,
+      "ssim": 0.6536832451820374
+    },
+    "Median": {
+      "psnr": 22.297257517303237,
+      "ssim": 0.5673123598098755
+    },
+    "Non-local means": {
+      "psnr": 24.247657414038443,
+      "ssim": 0.5620147585868835
+    }
+  },
+  "images": {
+    "clean": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/clean.png",
+    "noisy": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/noisy.png",
+    "denoised": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/denoised.png",
+    "error": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/error.png",
+    "gaussian-blur": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/gaussian-blur.png",
+    "median": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/median.png",
+    "non-local-means": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/non-local-means.png"
+  },
+  "history": [
+    {
+      "step": 0,
+      "psnr": 21.400606039774082,
+      "ssim": 0.6448931694030762,
+      "loss": null,
+      "seconds": 0.02498118206858635,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-0.png"
+    },
+    {
+      "step": 25,
+      "psnr": 22.870401844638664,
+      "ssim": 0.6889945864677429,
+      "loss": 0.009153582155704498,
+      "seconds": 0.22678577341139317,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-25.png"
+    },
+    {
+      "step": 100,
+      "psnr": 26.937462697907854,
+      "ssim": 0.8385763168334961,
+      "loss": 0.007110915146768093,
+      "seconds": 0.8893986092880368,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-100.png"
+    },
+    {
+      "step": 250,
+      "psnr": 27.08233172191552,
+      "ssim": 0.8383652567863464,
+      "loss": 0.0069491202011704445,
+      "seconds": 2.0015271054580808,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-250.png"
+    },
+    {
+      "step": 500,
+      "psnr": 26.98066230375602,
+      "ssim": 0.8325471878051758,
+      "loss": 0.006884702481329441,
+      "seconds": 3.7577356658875942,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-500.png"
+    },
+    {
+      "step": 1000,
+      "psnr": 26.88427198757395,
+      "ssim": 0.8285748958587646,
+      "loss": 0.006796533241868019,
+      "seconds": 7.024515146389604,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-1000.png"
+    },
+    {
+      "step": 1500,
+      "psnr": 26.800662882650034,
+      "ssim": 0.8260223865509033,
+      "loss": 0.006747298873960972,
+      "seconds": 10.74735698569566,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-1500.png"
+    },
+    {
+      "step": 2000,
+      "psnr": 26.682734553043055,
+      "ssim": 0.823333740234375,
+      "loss": 0.006708941888064146,
+      "seconds": 14.56995654758066,
+      "image": "assets/generated/benchmark-13-poisson-50-256-48-full-2000/step-2000.png"
+    }
+  ]
+}

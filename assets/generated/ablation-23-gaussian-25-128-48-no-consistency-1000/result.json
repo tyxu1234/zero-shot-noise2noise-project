@@ -1,0 +1,97 @@
+{
+  "id": "ablation-23-gaussian-25-128-48-no-consistency-1000",
+  "group": "ablation",
+  "scene": "23",
+  "name": "Parrots",
+  "size": 128,
+  "noise": "gaussian",
+  "level": 25,
+  "seed": 42,
+  "steps": 1000,
+  "width": 48,
+  "variant": "no-consistency",
+  "params": 22275,
+  "seconds": 3.736454046331346,
+  "device": "Tesla V100S-PCIE-32GB",
+  "scores": {
+    "Noisy": {
+      "psnr": 20.307589642207716,
+      "ssim": 0.18070697784423828
+    },
+    "ZS-N2N": {
+      "psnr": 31.335159347765106,
+      "ssim": 0.7198352217674255
+    },
+    "Gaussian blur": {
+      "psnr": 29.573469769706186,
+      "ssim": 0.6251270771026611
+    },
+    "Median": {
+      "psnr": 27.609872260392866,
+      "ssim": 0.49842655658721924
+    },
+    "Non-local means": {
+      "psnr": 34.34054191242851,
+      "ssim": 0.878836452960968
+    }
+  },
+  "images": {
+    "clean": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/clean.png",
+    "noisy": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/noisy.png",
+    "denoised": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/denoised.png",
+    "error": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/error.png",
+    "gaussian-blur": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/gaussian-blur.png",
+    "median": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/median.png",
+    "non-local-means": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/non-local-means.png"
+  },
+  "history": [
+    {
+      "step": 0,
+      "psnr": 20.307589642207716,
+      "ssim": 0.18070697784423828,
+      "loss": null,
+      "seconds": 0.00779024139046669,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/step-0.png"
+    },
+    {
+      "step": 25,
+      "psnr": 21.606165829763597,
+      "ssim": 0.22029685974121094,
+      "loss": 0.008284030482172966,
+      "seconds": 0.1581461913883686,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/step-25.png"
+    },
+    {
+      "step": 100,
+      "psnr": 29.65186862552535,
+      "ssim": 0.6282443404197693,
+      "loss": 0.005303225480020046,
+      "seconds": 0.48613801319152117,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/step-100.png"
+    },
+    {
+      "step": 250,
+      "psnr": 31.250028457832485,
+      "ssim": 0.723809540271759,
+      "loss": 0.005010032095015049,
+      "seconds": 1.0872261598706245,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/step-250.png"
+    },
+    {
+      "step": 500,
+      "psnr": 31.427870984221606,
+      "ssim": 0.7345514893531799,
+      "loss": 0.004903645254671574,
+      "seconds": 2.0439369678497314,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/step-500.png"
+    },
+    {
+      "step": 1000,
+      "psnr": 31.335159347765106,
+      "ssim": 0.7198352217674255,
+      "loss": 0.004764974117279053,
+      "seconds": 3.6942590614780784,
+      "image": "assets/generated/ablation-23-gaussian-25-128-48-no-consistency-1000/step-1000.png"
+    }
+  ]
+}

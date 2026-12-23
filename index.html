@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent, interactive reproduction of Zero-Shot Noise2Noise (CVPR 2023), with image denoising experiments, ablations and extensions.">
+  <meta name="theme-color" content="#f9f8f4">
+  <title>Zero-Shot Noise2Noise — Interactive Reproduction</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Zero-Shot Noise2Noise home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ZS-N2N<span class="brand-sub">Research reimplementation</span></span></a>
+      <nav aria-label="Page sections">
+        <a href="#method">Method</a><a href="#gallery">Results</a><a href="#training">Training</a><a href="#benchmark">Benchmark</a><a href="#extensions">Extensions</a>
+      </nav>
+      <a class="nav-paper" href="https://openaccess.thecvf.com/content/CVPR2023/html/Mansour_Zero-Shot_Noise2Noise_Efficient_Image_Denoising_Without_Any_Data_CVPR_2023_paper.html" target="_blank" rel="noopener noreferrer">Original paper <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> CVPR 2023 <span class="dot-separator"></span> INDEPENDENT REPRODUCTION</div>
+        <h1 id="main-title">Zero-Shot<br>Noise2Noise<span class="accent">.</span></h1>
+        <p class="hero-subtitle">Efficient image denoising<br>without any training data.</p>
+        <p class="authors">Youssef Mansour <span>&amp;</span> Reinhard Heckel</p>
+        <p class="affiliation">Technical University of Munich · Munich Center for Machine Learning</p>
+        <p class="hero-text">Can a noisy photograph teach a neural network how to clean itself? Explore a remarkably small CNN, a self-supervised training signal, and real denoising results from our experiments.</p>
+        <div class="button-row">
+          <a class="button primary" href="https://openaccess.thecvf.com/content/CVPR2023/papers/Mansour_Zero-Shot_Noise2Noise_Efficient_Image_Denoising_Without_Any_Data_CVPR_2023_paper.pdf" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://colab.research.google.com/drive/1i82nyizTdszyHkaHBuKPbWnTzao8HF9b" target="_blank" rel="noopener noreferrer">Author's Colab <span aria-hidden="true">↗</span></a>
+          <a class="button text-button" href="#gallery">Explore results <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="comparison hero-comparison" id="hero-comparison" style="--split: 49%" aria-label="Drag to compare noisy image and denoised result">
+          <img class="comparison-after" id="hero-after" alt="Parrot photograph after zero-shot denoising" src="assets/generated/hero-23-gaussian-25-256-48-full-3000/denoised.png">
+          <img class="comparison-before" id="hero-before" alt="The same photograph with Gaussian noise" src="assets/generated/hero-23-gaussian-25-256-48-full-3000/noisy.png">
+          <div class="comparison-label before-label">NOISY <span id="hero-input-score"></span></div>
+          <div class="comparison-label after-label">ZS-N2N <span id="hero-output-score"></span></div>
+          <div class="comparison-line" aria-hidden="true"><span>‹ <b>›</b></span></div>
+          <input class="comparison-range" type="range" min="0" max="100" value="49" aria-label="Before and after comparison position">
+        </div>
+        <div class="hero-figure-caption"><span><span class="figure-dot"></span> Kodak24 / sample 23 / Gaussian σ = 25</span><span>Drag slider to compare</span></div>
+        <div class="hero-metrics">
+          <div><span class="metric-number" id="hero-gain">—</span><span class="metric-caption">PSNR improvement</span></div>
+          <div><span class="metric-number" id="hero-params">22.3k</span><span class="metric-caption">trainable parameters</span></div>
+          <div><span class="metric-number" id="hero-time">—</span><span class="metric-caption" id="hero-device">optimization time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="abstract-band" aria-label="Research overview">
+      <div class="section-shell abstract-layout">
+        <div><span class="section-kicker">THE IDEA</span><h2>One image is enough.</h2></div>
+        <p>Conventional denoisers learn from large collections of examples. ZS-N2N optimizes a compact residual network from scratch for each image. Two complementary averages of adjacent pixels provide noisy training pairs, and a consistency term makes predictions agree across resolutions. The method requires no clean target during training.</p>
+        <div class="fact-stack"><strong>1</strong><span>noisy observation</span><strong>0</strong><span>external training images</span></div>
+      </div>
+    </section>
+
+    <section id="method" class="section-shell content-section">
+      <div class="section-heading"><span class="section-kicker">01 / HOW IT WORKS</span><h2>Learning from neighbors.</h2><p>Two disjoint averages from each 2 × 2 patch share approximately the same underlying signal while using different noise samples.</p></div>
+      <div class="pipeline card">
+        <div class="pipeline-step input-step"><span class="step-label">Single noisy image</span><img id="method-input" src="assets/generated/hero-23-gaussian-25-256-48-full-3000/noisy.png" alt="Noisy input for the illustrated downsampler"><span class="small-muted">H × W × 3</span></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step pair-step"><span class="step-label">Pair downsampler</span><div class="pair-images"><div><img id="method-d1" src="assets/method/d1.png" alt="Anti-diagonal averaged noisy image"><span>D₁(y)</span></div><div><img id="method-d2" src="assets/method/d2.png" alt="Diagonal averaged noisy image"><span>D₂(y)</span></div></div><span class="small-muted">H/2 × W/2 × 3 · each</span></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step network-step"><span class="step-label">Shared CNN</span><div class="network-illustration" aria-label="Two 3 by 3 convolution layers followed by a 1 by 1 convolution"><div class="layer layer-one"><span>3 × 3</span></div><span class="network-arrow">›</span><div class="layer layer-two"><span>3 × 3</span></div><span class="network-arrow">›</span><div class="layer layer-three"><span>1 × 1</span></div></div><span class="small-muted">48 → 48 → 3 channels</span></div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step output-step"><span class="step-label">Residual subtraction</span><img id="method-output" src="assets/generated/hero-23-gaussian-25-256-48-full-3000/denoised.png" alt="Denoised full-resolution output"><span class="small-muted">ŷ = y − f<sub>θ</sub>(y)</span></div>
+      </div>
+      <div class="method-grid">
+        <article class="card patch-lab">
+          <div class="card-heading"><h3>Try the 2 × 2 downsampler</h3><button class="small-button" id="new-patch" type="button">Resample noise ↻</button></div>
+          <p class="muted">Illustrative pixel simulation with a locally smooth clean signal. Values are display-normalized to 0–255.</p>
+          <div class="patch-control"><label for="pixel-sigma">Noise amplitude <strong id="pixel-sigma-value">25</strong></label><input id="pixel-sigma" type="range" min="0" max="70" step="1" value="25"></div>
+          <div class="patch-visual"><div><span class="mini-label">NOISY PATCH Y</span><div class="pixel-grid" id="pixel-grid"><div></div><div></div><div></div><div></div></div></div><span class="patch-arrow" aria-hidden="true">→</span><div class="pixel-outputs"><div class="pixel-out anti"><span>D₁(y)</span><strong id="pixel-d1">—</strong><small>(b + c) / 2</small></div><div class="pixel-out diag"><span>D₂(y)</span><strong id="pixel-d2">—</strong><small>(a + d) / 2</small></div></div></div>
+          <div class="patch-legend"><span><i class="legend-square teal"></i> Anti-diagonal</span><span><i class="legend-square orange"></i> Diagonal</span></div>
+          <div class="patch-note">Clean local mean <strong id="pixel-mean">—</strong><br>Pair average <strong id="pair-average">—</strong></div>
+        </article>
+        <article class="card objective-card">
+          <div class="card-heading"><h3>Two losses, one objective</h3></div>
+          <div class="objective-term"><span class="term-index">A</span><div><h4>Symmetric residual</h4><p>Learn the noise prediction from one subsampled view and regress the cleaned estimate toward the other.</p><div class="equation">L<sub>res</sub> = ½ [ MSE(p₁, D₂(y)) + MSE(p₂, D₁(y)) ]</div></div></div>
+          <div class="objective-term"><span class="term-index term-orange">B</span><div><h4>Cross-resolution consistency</h4><p>Make denoising before downsampling agree with downsampling before denoising.</p><div class="equation">L<sub>cons</sub> = ½ ∑ᵢ MSE(pᵢ, Dᵢ(y − f<sub>θ</sub>(y)))</div></div></div>
+          <div class="total-equation"><strong>L = L<sub>res</sub> + L<sub>cons</sub></strong><span>pᵢ = Dᵢ(y) − f<sub>θ</sub>(Dᵢ(y))</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section content-section">
+      <div class="section-shell">
+        <div class="section-heading"><span class="section-kicker">02 / QUALITATIVE RESULTS</span><h2>Look closer.</h2><p>Choose a photograph and corruption level. Every displayed denoising result was generated by an actual optimization run.</p></div>
+        <div class="gallery card">
+          <div class="gallery-toolbar"><div><label for="gallery-scene">Image</label><select id="gallery-scene"></select></div><div><label for="gallery-noise">Noise model</label><select id="gallery-noise"></select></div><div><label for="gallery-level">Noise level</label><select id="gallery-level"></select></div><div><label for="gallery-method">Compare with</label><select id="gallery-method"><option value="Noisy">Noisy input</option><option value="Gaussian blur">Gaussian blur</option><option value="Median">Median filter</option><option value="Non-local means">Non-local means</option><option value="Clean">Ground truth</option></select></div></div>
+          <div class="gallery-body">
+            <div class="gallery-visual"><div class="comparison gallery-comparison" id="gallery-comparison" style="--split: 50%"><img class="comparison-after" id="gallery-after" alt="ZS-N2N output"><img class="comparison-before" id="gallery-before" alt="Selected comparison image"><div class="comparison-label before-label" id="gallery-before-label">INPUT</div><div class="comparison-label after-label">ZS-N2N</div><div class="comparison-line" aria-hidden="true"><span>‹ <b>›</b></span></div><input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="Gallery comparison position"></div><div class="gallery-caption"><span id="case-meta"></span><button class="small-button" id="reset-comparison" type="button">Center slider</button></div></div>
+            <div class="gallery-info"><div class="active-case"><div class="eyebrow" id="case-label">KODAK24</div><h3 id="case-title">Parrots</h3><p id="case-description" class="muted"></p></div><div class="score-pair"><div><strong id="case-psnr">—</strong><span>PSNR · dB</span></div><div><strong id="case-ssim">—</strong><span>SSIM</span></div></div><div class="benchmark-mini"><h4>Method comparison <span>PSNR ↑</span></h4><div id="baseline-bars"></div></div><div class="gallery-thumbnails"><button id="show-clean" class="thumbnail-button" type="button"><img id="clean-thumbnail" alt="Clean reference"><span>Clean reference</span></button><button id="show-error" class="thumbnail-button" type="button"><img id="error-thumbnail" alt="Absolute reconstruction error"><span>Error map ×5</span></button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="training" class="content-section section-shell">
+      <div class="section-heading"><span class="section-kicker">03 / OPTIMIZATION IN MOTION</span><h2>Watch the network learn.</h2><p>Scrub through saved optimization checkpoints from the 3,000-step author-style experiment. PSNR is measured against the held-out clean crop for analysis only.</p></div>
+      <div class="training-layout card">
+        <div class="training-image-panel"><div class="training-image"><img id="training-frame" alt="Denoising at the selected training checkpoint"><div class="training-tag" id="training-tag">STEP 0</div></div><div class="training-controls"><button type="button" id="play-training" aria-label="Play training sequence">▶ Play</button><input id="training-slider" type="range" min="0" max="8" value="0" aria-label="Training checkpoint"><strong id="training-step">0</strong></div><div class="training-stats"><div><span>PSNR</span><strong id="training-psnr">—</strong></div><div><span>SSIM</span><strong id="training-ssim">—</strong></div><div><span>Elapsed</span><strong id="training-time">—</strong></div></div></div>
+        <div class="training-chart-panel"><div class="card-heading"><div><h3>Reconstruction quality over time</h3><p class="muted">Saved checkpoints · select a point or move the slider</p></div></div><div class="chart-wrap"><canvas id="training-chart" aria-label="PSNR over optimization steps" role="img"></canvas></div><div class="chart-legend"><span><i class="legend-square teal"></i> PSNR (dB)</span><span><i class="legend-square orange"></i> Selected checkpoint</span></div><div class="observation" id="training-observation">The network is optimized directly on the noisy photograph, and evaluation metrics are calculated separately.</div></div>
+      </div>
+      <div class="replay-row card"><div><h3>Optimization replay</h3><p class="muted">A short video of the saved reconstruction stages and their measured PSNR.</p><a class="small-button" href="assets/training-replay.webm" download>Download video ↓</a></div><video controls preload="metadata" playsinline poster="assets/generated/hero-23-gaussian-25-256-48-full-3000/denoised.png" aria-label="Video of the real denoising checkpoints"><source src="assets/training-replay.webm" type="video/webm"></video></div>
+    </section>
+
+    <section id="benchmark" class="content-section benchmark-section">
+      <div class="section-shell">
+        <div class="section-heading"><span class="section-kicker">04 / QUANTITATIVE REPRODUCTION</span><h2>Beyond a single example.</h2><p>Paper settings, center-cropped Kodak images, and locally measured PSNR and SSIM. The original Table 1 values are shown as a reference.</p></div>
+        <div class="benchmark-status"><div><strong id="benchmark-count">—</strong><span>completed benchmark runs</span></div><div><strong>256²</strong><span>pixels per RGB crop</span></div><div><strong>2,000</strong><span>optimization steps / image</span></div><div><strong>6</strong><span>corruption settings</span></div></div>
+        <div class="benchmark-charts"><article class="card chart-card"><div class="card-heading"><div><h3>Gaussian noise</h3><p class="muted">σ in intensity units (0–255)</p></div><span class="metric-chip">PSNR ↑</span></div><div class="chart-wrap"><canvas id="gaussian-chart" role="img" aria-label="Gaussian noise benchmark chart"></canvas></div></article><article class="card chart-card"><div class="card-heading"><div><h3>Poisson noise</h3><p class="muted">λ as photon count scale</p></div><span class="metric-chip">PSNR ↑</span></div><div class="chart-wrap"><canvas id="poisson-chart" role="img" aria-label="Poisson noise benchmark chart"></canvas></div></article></div>
+        <div class="chart-legend benchmark-legend"><span><i class="legend-line teal"></i> Our ZS-N2N</span><span><i class="legend-line gray dashed"></i> Paper ZS-N2N</span><span><i class="legend-line orange"></i> Noisy input</span><span><i class="legend-line navy"></i> Non-local means</span></div>
+        <div class="card table-card"><div class="card-heading"><div><h3>All noise settings</h3><p class="muted" id="benchmark-note">Results are aggregated only over completed images.</p></div><button class="small-button" id="download-csv" type="button">Download CSV ↓</button></div><div class="table-scroll"><table><thead><tr><th>Noise</th><th>Level</th><th>n</th><th>Noisy</th><th>Gaussian</th><th>Median</th><th>NLM</th><th>ZS-N2N</th><th>Paper</th><th>SSIM</th><th>Time / image</th></tr></thead><tbody id="benchmark-table"></tbody></table></div><p class="caption">PSNR in dB. Paper values are from Table 1 on Kodak24, and our reimplementation uses independently generated noise. NLM is a blind baseline using a robust Haar-diagonal noise estimate.</p></div>
+        <div class="observation" id="benchmark-observation"></div>
+      </div>
+    </section>
+
+    <section id="extensions" class="section-shell content-section">
+      <div class="section-heading"><span class="section-kicker">05 / ABLATION &amp; EXTENSIONS</span><h2>What really makes it work?</h2><p>Controlled experiments reveal the contribution of each loss, the parameter–quality trade-off, and the impact of violations of noise independence.</p></div>
+      <div class="extension-grid"><article class="card extension-card"><div class="card-heading"><div><h3>Loss ablation</h3><p class="muted">Same input, initialization and training budget</p></div></div><div id="ablation-bars" class="ablation-bars"></div><div id="ablation-observation" class="observation"></div></article><article class="card extension-card"><div class="card-heading"><div><h3>How small can it get?</h3><p class="muted">Vary hidden channels · 8, 16, 24, 48</p></div></div><div class="chart-wrap"><canvas id="width-chart" role="img" aria-label="Parameter count versus PSNR"></canvas></div><div id="width-observation" class="observation"></div></article></div>
+      <article class="card correlation-card"><div class="card-heading"><div><h3>When noise stops being independent</h3><p class="muted">A controlled extension with matched Gaussian noise amplitude, independent versus spatially correlated samples.</p></div><label class="correlation-select">Image <select id="correlation-scene"></select></label></div><div class="correlation-panels" id="correlation-panels"></div><div class="observation" id="correlation-observation"></div></article>
+    </section>
+
+    <section class="reproduce-band" id="reproduce">
+      <div class="section-shell reproduce-layout"><div><span class="section-kicker">REPRODUCIBILITY</span><h2>Inspect every result.</h2><p>Our independent PyTorch implementation follows the two 3 × 3 layers and one 1 × 1 output convolution from the authors' demo. Noise and network seeds are fixed. The clean images are used exclusively for synthetic corruption and evaluation.</p><div class="button-row"><a class="button primary" href="experiments/run.py" download>Experiment code ↓</a><a class="button secondary light" href="assets/generated/results.json" download>Raw results ↓</a><a class="button text-button light" href="https://r0k.us/graphics/kodak/" target="_blank" rel="noopener noreferrer">Kodak24 dataset ↗</a></div></div><div class="settings-list"><div><span>Optimizer</span><strong>Adam · 0.001</strong></div><div><span>Schedule</span><strong>×0.5 every 1,000 steps</strong></div><div><span>Architecture</span><strong>22,275 parameters (RGB)</strong></div><div><span>Reproducibility seeds</span><strong>42 / 2026</strong></div><div><span>Compute</span><strong id="compute-device">CPU / V100S</strong></div><div id="hardware-comparison" hidden><span>3,000-step speedup</span><strong id="hardware-speed">—</strong></div></div></div>
+    </section>
+    <section class="section-shell bibliography"><div class="study-scope"><h3>Experimental scope</h3><p>Our main reproduction covers all 24 Kodak images in six synthetic corruption settings. The paper additionally evaluates McMaster18, real camera noise and fluorescence microscopy. Our loss and width studies use a 128 × 128 crop with 1,000 optimization steps, so these experiments are smaller than the paper's full ablation. Noise realizations, random initialization and hardware contribute to differences in reported measurements.</p></div><div class="section-heading"><span class="section-kicker">REFERENCE</span><h2>BibTeX</h2></div><div class="bibtex-box"><button class="small-button" id="copy-citation" type="button">Copy BibTeX</button><pre id="bibtex">@InProceedings{Mansour_2023_CVPR,
+  author    = {Mansour, Youssef and Heckel, Reinhard},
+  title     = {Zero-Shot Noise2Noise: Efficient Image Denoising Without Any Data},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  month     = {June},
+  year      = {2023},
+  pages     = {14018--14027}
+}</pre></div><div class="reference-links"><a href="https://arxiv.org/abs/2303.11253" target="_blank" rel="noopener noreferrer">arXiv preprint ↗</a><a href="https://openaccess.thecvf.com/content/CVPR2023/supplemental/Mansour_Zero-Shot_Noise2Noise_Efficient_CVPR_2023_supplemental.pdf" target="_blank" rel="noopener noreferrer">Supplementary material ↗</a><a href="https://colab.research.google.com/drive/1i82nyizTdszyHkaHBuKPbWnTzao8HF9b" target="_blank" rel="noopener noreferrer">Original Colab ↗</a></div></section>
+  </main>
+  <footer><div class="section-shell"><span>ZS-N2N · Deep Learning Course Project</span><span>Independent educational reimplementation of Mansour &amp; Heckel (CVPR 2023).</span><a href="#top">Back to top ↑</a></div></footer>
+  <dialog id="image-dialog"><button id="close-dialog" aria-label="Close image" type="button">×</button><img id="dialog-image" alt="Enlarged result"><p id="dialog-caption"></p></dialog>
+  <script src="assets/generated/results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

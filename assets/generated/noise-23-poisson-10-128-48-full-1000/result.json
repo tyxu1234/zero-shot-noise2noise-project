@@ -1,0 +1,97 @@
+{
+  "id": "noise-23-poisson-10-128-48-full-1000",
+  "group": "noise",
+  "scene": "23",
+  "name": "Parrots",
+  "size": 128,
+  "noise": "poisson",
+  "level": 10,
+  "seed": 42,
+  "steps": 1000,
+  "width": 48,
+  "variant": "full",
+  "params": 22275,
+  "seconds": 7.626395560801029,
+  "device": "Tesla V100S-PCIE-32GB",
+  "scores": {
+    "Noisy": {
+      "psnr": 13.025492050884795,
+      "ssim": 0.06068677082657814
+    },
+    "ZS-N2N": {
+      "psnr": 26.4034643876592,
+      "ssim": 0.5077702403068542
+    },
+    "Gaussian blur": {
+      "psnr": 22.98647721225238,
+      "ssim": 0.3119990825653076
+    },
+    "Median": {
+      "psnr": 20.28814581483494,
+      "ssim": 0.20041589438915253
+    },
+    "Non-local means": {
+      "psnr": 28.097206124325915,
+      "ssim": 0.7770835757255554
+    }
+  },
+  "images": {
+    "clean": "assets/generated/noise-23-poisson-10-128-48-full-1000/clean.png",
+    "noisy": "assets/generated/noise-23-poisson-10-128-48-full-1000/noisy.png",
+    "denoised": "assets/generated/noise-23-poisson-10-128-48-full-1000/denoised.png",
+    "error": "assets/generated/noise-23-poisson-10-128-48-full-1000/error.png",
+    "gaussian-blur": "assets/generated/noise-23-poisson-10-128-48-full-1000/gaussian-blur.png",
+    "median": "assets/generated/noise-23-poisson-10-128-48-full-1000/median.png",
+    "non-local-means": "assets/generated/noise-23-poisson-10-128-48-full-1000/non-local-means.png"
+  },
+  "history": [
+    {
+      "step": 0,
+      "psnr": 13.025492050884795,
+      "ssim": 0.06068677082657814,
+      "loss": null,
+      "seconds": 0.00947017315775156,
+      "image": "assets/generated/noise-23-poisson-10-128-48-full-1000/step-0.png"
+    },
+    {
+      "step": 25,
+      "psnr": 18.764038652846967,
+      "ssim": 0.14605291187763214,
+      "loss": 0.03347890451550484,
+      "seconds": 0.24122889898717403,
+      "image": "assets/generated/noise-23-poisson-10-128-48-full-1000/step-25.png"
+    },
+    {
+      "step": 100,
+      "psnr": 26.006881911991112,
+      "ssim": 0.5272703766822815,
+      "loss": 0.02698485367000103,
+      "seconds": 0.9155798936262727,
+      "image": "assets/generated/noise-23-poisson-10-128-48-full-1000/step-100.png"
+    },
+    {
+      "step": 250,
+      "psnr": 26.689420603443217,
+      "ssim": 0.5604560971260071,
+      "loss": 0.026234883815050125,
+      "seconds": 2.03865378908813,
+      "image": "assets/generated/noise-23-poisson-10-128-48-full-1000/step-250.png"
+    },
+    {
+      "step": 500,
+      "psnr": 26.815951877506166,
+      "ssim": 0.5541597008705139,
+      "loss": 0.025504084303975105,
+      "seconds": 3.902729836292565,
+      "image": "assets/generated/noise-23-poisson-10-128-48-full-1000/step-500.png"
+    },
+    {
+      "step": 1000,
+      "psnr": 26.4034643876592,
+      "ssim": 0.5077702403068542,
+      "loss": 0.024598151445388794,
+      "seconds": 7.575916280038655,
+      "image": "assets/generated/noise-23-poisson-10-128-48-full-1000/step-1000.png"
+    }
+  ]
+}

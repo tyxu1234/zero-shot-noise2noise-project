@@ -1,0 +1,97 @@
+{
+  "id": "noise-04-poisson-10-128-48-full-1000",
+  "group": "noise",
+  "scene": "04",
+  "name": "Portrait",
+  "size": 128,
+  "noise": "poisson",
+  "level": 10,
+  "seed": 42,
+  "steps": 1000,
+  "width": 48,
+  "variant": "full",
+  "params": 22275,
+  "seconds": 7.549427969381213,
+  "device": "Tesla V100S-PCIE-32GB",
+  "scores": {
+    "Noisy": {
+      "psnr": 13.47320615576427,
+      "ssim": 0.06451787799596786
+    },
+    "ZS-N2N": {
+      "psnr": 27.30171678045153,
+      "ssim": 0.529551088809967
+    },
+    "Gaussian blur": {
+      "psnr": 23.300082875139125,
+      "ssim": 0.31590697169303894
+    },
+    "Median": {
+      "psnr": 20.572078462959205,
+      "ssim": 0.20434333384037018
+    },
+    "Non-local means": {
+      "psnr": 29.266721067621102,
+      "ssim": 0.7416539192199707
+    }
+  },
+  "images": {
+    "clean": "assets/generated/noise-04-poisson-10-128-48-full-1000/clean.png",
+    "noisy": "assets/generated/noise-04-poisson-10-128-48-full-1000/noisy.png",
+    "denoised": "assets/generated/noise-04-poisson-10-128-48-full-1000/denoised.png",
+    "error": "assets/generated/noise-04-poisson-10-128-48-full-1000/error.png",
+    "gaussian-blur": "assets/generated/noise-04-poisson-10-128-48-full-1000/gaussian-blur.png",
+    "median": "assets/generated/noise-04-poisson-10-128-48-full-1000/median.png",
+    "non-local-means": "assets/generated/noise-04-poisson-10-128-48-full-1000/non-local-means.png"
+  },
+  "history": [
+    {
+      "step": 0,
+      "psnr": 13.47320615576427,
+      "ssim": 0.06451787799596786,
+      "loss": null,
+      "seconds": 0.010673525743186474,
+      "image": "assets/generated/noise-04-poisson-10-128-48-full-1000/step-0.png"
+    },
+    {
+      "step": 25,
+      "psnr": 19.487941456658543,
+      "ssim": 0.1731976717710495,
+      "loss": 0.02929016947746277,
+      "seconds": 0.23256463464349508,
+      "image": "assets/generated/noise-04-poisson-10-128-48-full-1000/step-25.png"
+    },
+    {
+      "step": 100,
+      "psnr": 26.870643313240933,
+      "ssim": 0.5354897975921631,
+      "loss": 0.024064570665359497,
+      "seconds": 0.8123463969677687,
+      "image": "assets/generated/noise-04-poisson-10-128-48-full-1000/step-100.png"
+    },
+    {
+      "step": 250,
+      "psnr": 27.213965765262706,
+      "ssim": 0.5553451180458069,
+      "loss": 0.023680396378040314,
+      "seconds": 1.9302123486995697,
+      "image": "assets/generated/noise-04-poisson-10-128-48-full-1000/step-250.png"
+    },
+    {
+      "step": 500,
+      "psnr": 27.551206912977477,
+      "ssim": 0.5556089282035828,
+      "loss": 0.023205317556858063,
+      "seconds": 3.8200153270736337,
+      "image": "assets/generated/noise-04-poisson-10-128-48-full-1000/step-500.png"
+    },
+    {
+      "step": 1000,
+      "psnr": 27.30171678045153,
+      "ssim": 0.529551088809967,
+      "loss": 0.02270185574889183,
+      "seconds": 7.49658743198961,
+      "image": "assets/generated/noise-04-poisson-10-128-48-full-1000/step-1000.png"
+    }
+  ]
+}
